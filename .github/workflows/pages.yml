@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: unpack site
+      - name: unpack the newest site archive
         run: |
           mkdir -p site
-          unzip -q -o site.zip -d site
+          unzip -q -o "$(ls -t *.zip | head -1)" -d site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
