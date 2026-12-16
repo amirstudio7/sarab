@@ -21,11 +21,12 @@ jobs:
         run: |
           set -e
           mkdir -p site
-          if [ -f site.zip ]; then
-            f=site.zip
-          else
-            f=$(git log --diff-filter=A --name-only --pretty=format: -1 -- "*.zip" | head -1)
-          fi
+          f=""
+          while read -r name; do
+            [ -n "$name" ] || continue
+            if [ -f "$name" ]; then f="$name"; break; fi
+          done < <(git log --diff-filter=AM --name-only --pretty=format: -- "*.zip")
+          if [ -z "$f" ]; then echo "no archive found"; exit 1; fi
           echo "unpacking $f"
           unzip -q -o "$f" -d site
       - uses: actions/upload-pages-artifact@v3
