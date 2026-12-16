@@ -15,10 +15,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: unpack the newest site archive
+        with:
+          fetch-depth: 0
+      - name: unpack the site
         run: |
+          set -e
           mkdir -p site
-          unzip -q -o "$(ls -t *.zip | head -1)" -d site
+          if [ -f site.zip ]; then
+            f=site.zip
+          else
+            f=$(git log --diff-filter=A --name-only --pretty=format: -1 -- "*.zip" | head -1)
+          fi
+          echo "unpacking $f"
+          unzip -q -o "$f" -d site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
