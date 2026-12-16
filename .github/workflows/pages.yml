@@ -18,7 +18,7 @@ jobs:
       - name: unpack site
         run: |
           mkdir -p site
-          unzip -q -o sarab-site.zip -d site
+          unzip -q -o site.zip -d site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
